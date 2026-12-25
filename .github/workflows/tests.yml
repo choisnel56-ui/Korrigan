@@ -1,0 +1,21 @@
+name: Tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger l'installateur publié
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v1.0.0 -p "*.exe" -D dist
+      - name: Tester
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\Tester.ps1 -Setup dist\NettoiePC-Setup-1.0.0.exe -Complet
