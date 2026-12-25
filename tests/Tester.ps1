@@ -14,17 +14,17 @@ Add-Type -Name Win -Namespace Np -MemberDefinition '[DllImport("user32.dll")] pu
 function Cliquer($e) { [void][Np.Win]::PostMessage([IntPtr]$e.Current.NativeWindowHandle, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero) }
 function Attendre-Actif($e) { $fin = (Get-Date).AddSeconds(180); while (-not $e.Current.IsEnabled -and (Get-Date) -lt $fin) { Start-Sleep -Milliseconds 500 }; $e.Current.IsEnabled }
 
-$app = "$env:LOCALAPPDATA\Programs\NettoiePC"
-$menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\NettoiePC\NettoiePC.lnk"
-$bureau = Join-Path ([Environment]::GetFolderPath('Desktop')) 'NettoiePC.lnk'
+$app = "$env:LOCALAPPDATA\Programs\Korrigan"
+$menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Korrigan\Korrigan.lnk"
+$bureau = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Korrigan.lnk'
 
 $p = Start-Process $Setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=bureau' -PassThru -Wait
 Verifier 'installation silencieuse' ($p.ExitCode -eq 0)
-Verifier 'programme copié' (Test-Path "$app\NettoiePC.ps1")
+Verifier 'programme copié' (Test-Path "$app\Korrigan.ps1")
 Verifier 'raccourci menu Démarrer' (Test-Path $menu)
 Verifier 'raccourci Bureau' (Test-Path $bureau)
 $err = $null
-[void][Management.Automation.Language.Parser]::ParseFile("$app\NettoiePC.ps1", [ref]$null, [ref]$err)
+[void][Management.Automation.Language.Parser]::ParseFile("$app\Korrigan.ps1", [ref]$null, [ref]$err)
 Verifier 'script sans erreur de syntaxe' ($err.Count -eq 0)
 
 $anciens = @($env:TEMP, $env:LOCALAPPDATA)
@@ -38,7 +38,7 @@ if ($Complet) {
     (Get-Item "$faux\temp\recent.tmp").LastWriteTime = Get-Date
     New-Item -ItemType Junction -Path "$faux\temp\lien" -Target "$faux\dehors" | Out-Null
     $env:TEMP = "$faux\temp"; $env:LOCALAPPDATA = "$faux\local"
-    $proc = Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-STA','-File',"`"$app\NettoiePC.ps1`"" -PassThru
+    $proc = Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-STA','-File',"`"$app\Korrigan.ps1`"" -PassThru
     $env:TEMP = $anciens[0]; $env:LOCALAPPDATA = $anciens[1]
 } else {
     Start-Process $menu
@@ -48,8 +48,8 @@ if ($Complet) {
 $racine = [Windows.Automation.AutomationElement]::RootElement
 $fenetre = $null; $fin = (Get-Date).AddSeconds(60)
 while (-not $fenetre -and (Get-Date) -lt $fin) {
-    $ps = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$app\NettoiePC.ps1*" } | Select-Object -First 1
-    if ($ps) { $fenetre = $racine.FindFirst('Children', (New-Object Windows.Automation.AndCondition((New-Object Windows.Automation.PropertyCondition($Nom, 'NettoiePC')), (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ProcessIdProperty, [int]$ps.ProcessId))))) }
+    $ps = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$app\Korrigan.ps1*" } | Select-Object -First 1
+    if ($ps) { $fenetre = $racine.FindFirst('Children', (New-Object Windows.Automation.AndCondition((New-Object Windows.Automation.PropertyCondition($Nom, 'Korrigan')), (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ProcessIdProperty, [int]$ps.ProcessId))))) }
     Start-Sleep -Milliseconds 500
 }
 Verifier 'la fenêtre s''ouvre' ($null -ne $fenetre)
@@ -73,6 +73,6 @@ if ($fenetre) {
 
 $u = Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru -Wait
 Start-Sleep 5
-Verifier 'désinstallation' ($u.ExitCode -eq 0 -and -not (Test-Path "$app\NettoiePC.ps1") -and -not (Test-Path $menu) -and -not (Test-Path $bureau))
+Verifier 'désinstallation' ($u.ExitCode -eq 0 -and -not (Test-Path "$app\Korrigan.ps1") -and -not (Test-Path $menu) -and -not (Test-Path $bureau))
 "Échecs : $script:echecs"
 exit $script:echecs

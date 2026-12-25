@@ -1,4 +1,4 @@
-﻿# NettoiePC - nettoyeur personnel pour Windows. Analyse d'abord, supprime seulement après confirmation.
+﻿# Korrigan - nettoyeur personnel pour Windows. Analyse d'abord, supprime seulement après confirmation.
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
@@ -46,7 +46,7 @@ function Get-Corbeille {
     @{ Nombre = $items.Count; Octets = $octets }
 }
 
-$form = New-Object Windows.Forms.Form -Property @{ Text = 'NettoiePC'; Size = '640,520'; StartPosition = 'CenterScreen'; Font = 'Segoe UI,10' }
+$form = New-Object Windows.Forms.Form -Property @{ Text = 'Korrigan'; Size = '640,520'; StartPosition = 'CenterScreen'; Font = 'Segoe UI,10' }
 $liste = New-Object Windows.Forms.ListView -Property @{ Location = '10,10'; Size = '604,360'; View = 'Details'; CheckBoxes = $true; FullRowSelect = $true; Anchor = 'Top,Bottom,Left,Right' }
 [void]$liste.Columns.Add('Catégorie', 340)
 [void]$liste.Columns.Add('Fichiers', 100)
@@ -92,7 +92,7 @@ $btnAnalyse.Add_Click({
 $liste.Add_ItemChecked({ $btnNettoie.Enabled = $false })
 
 $btnNettoie.Add_Click({
-    $rep = [Windows.Forms.MessageBox]::Show('Supprimer définitivement les éléments des catégories cochées ?', 'NettoiePC', 'YesNo', 'Warning')
+    $rep = [Windows.Forms.MessageBox]::Show('Supprimer définitivement les éléments des catégories cochées ?', 'Korrigan', 'YesNo', 'Warning')
     if ($rep -ne 'Yes') { return }
     $form.Enabled = $false
     $libere = 0; $ignores = 0
