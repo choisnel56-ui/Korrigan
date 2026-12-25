@@ -4,7 +4,7 @@ Petit nettoyeur pour Windows : fichiers temporaires, caches des navigateurs, rap
 Il analyse d'abord, puis ne supprime qu'après confirmation.
 
 ## Installation
-Télécharger `Korrigan-Setup-1.1.0.exe` dans la page des versions (Releases) et le lancer.
+Télécharger `Korrigan-Setup-1.2.0.exe` dans la page des versions (Releases) et le lancer.
 
 Sans installation : double-cliquer sur `Lancer_Korrigan.bat`.
 

@@ -21,6 +21,7 @@ $bureau = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Korrigan.lnk'
 $p = Start-Process $Setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/TASKS=bureau' -PassThru -Wait
 Verifier 'installation silencieuse' ($p.ExitCode -eq 0)
 Verifier 'programme copié' (Test-Path "$app\Korrigan.ps1")
+Verifier 'icône copiée' (Test-Path "$app\korrigan.ico")
 Verifier 'raccourci menu Démarrer' (Test-Path $menu)
 Verifier 'raccourci Bureau' (Test-Path $bureau)
 $err = $null

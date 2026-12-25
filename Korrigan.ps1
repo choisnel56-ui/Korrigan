@@ -47,6 +47,8 @@ function Get-Corbeille {
 }
 
 $form = New-Object Windows.Forms.Form -Property @{ Text = 'Korrigan'; Size = '640,520'; StartPosition = 'CenterScreen'; Font = 'Segoe UI,10' }
+$icone = Join-Path $PSScriptRoot 'korrigan.ico'
+if (Test-Path $icone) { $form.Icon = New-Object Drawing.Icon($icone) }
 $liste = New-Object Windows.Forms.ListView -Property @{ Location = '10,10'; Size = '604,360'; View = 'Details'; CheckBoxes = $true; FullRowSelect = $true; Anchor = 'Top,Bottom,Left,Right' }
 [void]$liste.Columns.Add('Catégorie', 340)
 [void]$liste.Columns.Add('Fichiers', 100)
@@ -59,10 +61,14 @@ foreach ($c in $categories) {
 }
 $etat = New-Object Windows.Forms.Label -Property @{ Location = '10,378'; Size = '604,48'; Anchor = 'Bottom,Left,Right'; Text = 'Fermez vos navigateurs, puis cliquez sur Analyser.' }
 $btnAnalyse = New-Object Windows.Forms.Button -Property @{ Text = 'Analyser'; Location = '10,432'; Size = '120,36'; Anchor = 'Bottom,Left' }
-$btnDemarrage = New-Object Windows.Forms.Button -Property @{ Text = 'Démarrage'; Location = '170,432'; Size = '120,36'; Anchor = 'Bottom,Left' }
-$btnProgrammes = New-Object Windows.Forms.Button -Property @{ Text = 'Désinstaller'; Location = '300,432'; Size = '120,36'; Anchor = 'Bottom,Left' }
+$btnDemarrage = New-Object Windows.Forms.Button -Property @{ Text = 'Démarrage'; Location = '136,432'; Size = '112,36'; Anchor = 'Bottom,Left' }
+$btnProgrammes = New-Object Windows.Forms.Button -Property @{ Text = 'Désinstaller'; Location = '254,432'; Size = '112,36'; Anchor = 'Bottom,Left' }
 $btnNettoie = New-Object Windows.Forms.Button -Property @{ Text = 'Nettoyer'; Location = '494,432'; Size = '120,36'; Anchor = 'Bottom,Right'; Enabled = $false }
 
+$btnAPropos = New-Object Windows.Forms.Button -Property @{ Text = 'À propos'; Location = '372,432'; Size = '112,36'; Anchor = 'Bottom,Left' }
+$btnAPropos.Add_Click({
+    [void][Windows.Forms.MessageBox]::Show("Korrigan 1.2.0`n`nCréé par Régis Choisnel, avec l'aide de Claude (Anthropic).`n`nhttps://github.com/choisnel56-ui/Korrigan", 'À propos de Korrigan', 'OK', 'Information')
+})
 # Ces deux boutons ouvrent les outils déjà présents dans Windows
 $btnDemarrage.Add_Click({ Start-Process 'ms-settings:startupapps' })
 $btnProgrammes.Add_Click({ Start-Process 'appwiz.cpl' })
@@ -114,5 +120,5 @@ $btnNettoie.Add_Click({
     $form.Enabled = $true
 })
 
-$form.Controls.AddRange(@($liste, $etat, $btnAnalyse, $btnDemarrage, $btnProgrammes, $btnNettoie))
+$form.Controls.AddRange(@($liste, $etat, $btnAnalyse, $btnDemarrage, $btnProgrammes, $btnAPropos, $btnNettoie))
 [void]$form.ShowDialog()

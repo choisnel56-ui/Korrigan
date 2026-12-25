@@ -18,7 +18,7 @@ jobs:
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v1.1.0 -p "*.exe" -D dist
+        run: gh release download v1.2.0 -p "*.exe" -D dist
       - name: Tester
         shell: powershell
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\Tester.ps1 -Setup dist\Korrigan-Setup-1.1.0.exe -Complet
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\Tester.ps1 -Setup dist\Korrigan-Setup-1.2.0.exe -Complet
